@@ -20,49 +20,35 @@ public class Library {
   public FinePolicy getFinePolicy() {
     return finePolicy;
   }
-
-  // List yang dikembalikan read-only, supaya data tidak bisa
-  // ditambah/dihapus dari luar tanpa lewat Admin
   public List<Book> getBooks() {
     return Collections.unmodifiableList(books);
   }
-
   public List<Member> getMembers() {
     return Collections.unmodifiableList(members);
   }
-
   public List<Loan> getLoans() {
     return Collections.unmodifiableList(loans);
   }
-
-  // package-private: penyimpanan data, dipanggil oleh Admin
   void saveBook(Book book) {
     books.add(book);
   }
-
   void saveMember(Member member) {
     members.add(member);
   }
-
   void saveLoan(Loan loan) {
     loans.add(loan);
   }
 
-  // Pencarian data
+  // Pencarian
   public Book findBookById(int id) {
     for (Book book : books) {
-      if (book.getId() == id) {
-        return book;
-      }
+      if (book.getId() == id) {return book;}
     }
     return null;
   }
-
   public Member findMemberById(int id) {
     for (Member member : members) {
-      if (member.getId() == id) {
-        return member;
-      }
+      if (member.getId() == id) {return member;}
     }
     return null;
   }

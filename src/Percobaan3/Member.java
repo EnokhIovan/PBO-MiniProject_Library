@@ -19,12 +19,9 @@ public class Member implements User {
   public String getName() {
     return name;
   }
-  public String getPhoneNumber() {
-    return phoneNumber;
-  }
   public void memberDisplay() {
-    System.out.println("ID        : " + id);
-    System.out.println("Nama      : " + name);
-    System.out.println("No. HP    : " + phoneNumber);
+    System.out.printf(
+      "ID\t\t : %d%nNama\t : %s%nNo. Telp : %s%n",
+      id, name, phoneNumber);
   }
 }

@@ -17,13 +17,11 @@ public class Admin implements User {
   public int getId() {
     return id;
   }
-
   @Override
   public String getName() {
     return name;
   }
 
-  // Admin membuat buku, lalu langsung disimpan ke library
   public Book addBook(String title, String author) {
     int bookId = library.getBooks().size() + 1;
     Book book = new Book(bookId, title, author);
@@ -31,7 +29,6 @@ public class Admin implements User {
     return book;
   }
 
-  // Admin membuat member, lalu langsung disimpan ke library
   public Member addMember(String name, String phoneNumber) {
     int memberId = library.getMembers().size() + 1;
     Member member = new Member(memberId, name, phoneNumber);
@@ -39,15 +36,12 @@ public class Admin implements User {
     return member;
   }
 
-  // Admin memvalidasi dan membuat peminjaman baru (tanggal pinjam = hari ini)
+  // Tidak menerima custom date
   public void addLoan(int bookId, int memberId) {
-    addLoanOnDate(bookId, memberId, LocalDate.now());
+    addLoan(bookId, memberId, LocalDate.now());
   }
-
-  // package-private: sama seperti addLoan, tapi tanggal pinjam ditentukan sendiri.
-  // Dipakai untuk mensimulasikan
-  // peminjaman lama saat menguji denda (program tidak bisa menunggu 7 hari)
-  void addLoanOnDate(int bookId, int memberId, LocalDate borrowDate) {
+  // Menerima custom date
+  public void addLoan(int bookId, int memberId, LocalDate borrowDate) {
     Book book = library.findBookById(bookId);
     if (book == null) {
       System.out.println("Buku dengan ID " + bookId + " tidak ditemukan.");
@@ -68,11 +62,11 @@ public class Admin implements User {
     int loanId = library.getLoans().size() + 1;
     Loan loan = new Loan(loanId, book, this, member, borrowDate);
     library.saveLoan(loan);
+
     System.out.println("Buku '" + book.getTitle() + "' berhasil dipinjam oleh "
       + member.getName() + ".");
   }
 
-  // Admin memvalidasi dan memicu pengembalian; perubahan datanya dikerjakan Loan
   public void returnBook(int bookId) {
     Book book = library.findBookById(bookId);
     if (book == null) {

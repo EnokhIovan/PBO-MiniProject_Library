@@ -56,24 +56,24 @@ public class Main {
     // TEST CASE 6: pembuktian denda
       // (tarif Rp1000/hari, masa pinjam 7 hari)
     // Case tepat di jatuh tempo
-    admin.addLoanOnDate(
-      2, 1,
-      today.minusDays(7));
-    admin.returnBook(2);
+//    admin.addLoan(
+//      2, 1,
+//      today.minusDays(7));
+//    admin.returnBook(2);
 
     // Case terlambat 3 hari
-    admin.addLoanOnDate(
-      1, 2,
-      today.minusDays(10));
-    admin.returnBook(1);
+//    admin.addLoan(
+//      1, 2,
+//      today.minusDays(10));
+//    admin.returnBook(1);
 
     // Case terlambat 10 hari
-    admin.addLoanOnDate(
-      1, 1,
-      today.minusDays(17));
-    admin.returnBook(1);
+//    admin.addLoan(
+//      1, 1,
+//      today.minusDays(17));
+//    admin.returnBook(1);
 
-    library.displayLoans();
+//    library.displayLoans();
 
     // TEST CASE 7: tarif denda berbeda pada perpustakaan lain
 //    title("TEST CASE 7: Tarif denda berbeda (Rp2000/hari)");

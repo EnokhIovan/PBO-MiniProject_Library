@@ -15,12 +15,6 @@ public class Loan {
   private boolean isReturned;
   private int fine;
 
-  // package-private: hanya bisa dibuat lewat Admin.addLoan()
-  Loan(int id, Book book, Admin admin, Member member) {
-    this(id, book, admin, member, LocalDate.now());
-  }
-
-  // package-private: versi dengan tanggal pinjam eksplisit (dipakai untuk pengujian)
   Loan(int id, Book book, Admin admin, Member member, LocalDate borrowDate) {
     this.id = id;
     this.book = book;
@@ -34,56 +28,28 @@ public class Loan {
     this.book.markBorrowed();
   }
 
-  // package-private: dipicu lewat Admin.returnBook(),
-  // logika perubahan datanya tetap milik Loan sendiri
   void returnBook(FinePolicy finePolicy) {
-    returnBookOnDate(finePolicy, LocalDate.now());
+    returnBook(finePolicy, LocalDate.now());
   }
+  void returnBook(FinePolicy finePolicy, LocalDate returnDate) {
+    if (isReturned) {return;}
 
-  void returnBookOnDate(FinePolicy finePolicy, LocalDate returnDate) {
-    if (isReturned) {
-      return;
-    }
     this.isReturned = true;
     this.returnDate = returnDate;
     this.fine = finePolicy.calculateFine(dueDate, returnDate);
     this.book.markReturned();
   }
-
-  public int getId() {
-    return id;
-  }
-
   public Book getBook() {
     return book;
   }
-
-  public Admin getAdmin() {
-    return admin;
-  }
-
   public Member getMember() {
     return member;
   }
-
-  public LocalDate getBorrowDate() {
-    return borrowDate;
-  }
-
-  public LocalDate getDueDate() {
-    return dueDate;
-  }
-
-  public LocalDate getReturnDate() {
-    return returnDate;
-  }
-
-  public boolean isReturned() {
-    return isReturned;
-  }
-
   public int getFine() {
     return fine;
+  }
+  public boolean isReturned() {
+    return isReturned;
   }
 
   public void displayLoan() {
