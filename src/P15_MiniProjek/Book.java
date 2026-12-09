@@ -1,4 +1,4 @@
-package Percobaan3;
+package P15_MiniProjek;
 
 public class Book {
   private int id;

@@ -1,4 +1,4 @@
-package Percobaan3;
+package P15_MiniProjek;
 
 public class Member implements User {
   private int id;
