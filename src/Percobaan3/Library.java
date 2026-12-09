@@ -8,11 +8,17 @@ public class Library {
   private ArrayList<Book> books;
   private ArrayList<Member> members;
   private ArrayList<Loan> loans;
+  private FinePolicy finePolicy;
 
-  public Library() {
+  public Library(FinePolicy finePolicy) {
     this.books = new ArrayList<>();
     this.members = new ArrayList<>();
     this.loans = new ArrayList<>();
+    this.finePolicy = finePolicy;
+  }
+
+  public FinePolicy getFinePolicy() {
+    return finePolicy;
   }
 
   // List yang dikembalikan read-only, supaya data tidak bisa
@@ -30,15 +36,15 @@ public class Library {
   }
 
   // package-private: penyimpanan data, dipanggil oleh Admin
-  void addBook(Book book) {
+  void saveBook(Book book) {
     books.add(book);
   }
 
-  void addMember(Member member) {
+  void saveMember(Member member) {
     members.add(member);
   }
 
-  void addLoan(Loan loan) {
+  void saveLoan(Loan loan) {
     loans.add(loan);
   }
 

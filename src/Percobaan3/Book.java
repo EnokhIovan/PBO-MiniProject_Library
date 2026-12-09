@@ -17,28 +17,21 @@ public class Book {
   public int getId() {
     return id;
   }
-
   public String getTitle() {
     return title;
   }
-
   public String getAuthor() {
     return author;
   }
-
   public boolean isAvailable() {
     return isAvailable;
   }
-
-  // package-private: status buku hanya berubah lewat proses peminjaman (Loan)
   void markBorrowed() {
     this.isAvailable = false;
   }
-
   void markReturned() {
     this.isAvailable = true;
   }
-
   public void bookDisplay() {
     System.out.println("ID        : " + id);
     System.out.println("Judul     : " + title);
