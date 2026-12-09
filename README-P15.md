@@ -45,8 +45,8 @@ Berdasarkan rancangan diagram UML, berikut adalah fungsi dan responsibility masi
 * **`Member` (Entitas Anggota):** Merepresentasikan data anggota perpustakaan (`id`, `name`, `phoneNumber`) yang dapat melakukan peminjaman buku dan menampilkan informasi profilnya.
 * **`Book` (Entitas Buku):** Merepresentasikan data buku (`id`, `title`, `author`) beserta status ketersediaannya (`isAvailable`), serta bertanggung jawab mengubah statusnya menjadi dipinjam (`markBorrowed`) atau tersedia kembali (`markReturned`).
 * **`Loan` (Entitas Transaksi Peminjaman):** Mengelola siklus hidup satu transaksi peminjaman yang menghubungkan `Book`, `Member`, dan `Admin`. Kelas ini mengatur tanggal pinjam, tenggat waktu (`LOAN_DURATION_DAYS = 7`), tanggal kembali, status pengembalian, serta memicu perhitungan denda saat buku dikembalikan.
-* **`User` / `IUser` (Interface Pengguna):** Mendefinisikan kontrak identitas dasar (`getId()` dan `getName()`) yang wajib dimiliki oleh seluruh entitas pengguna sistem (`Admin` dan `Member`).
-* **`FinePolicy` / `IFinePolicy` (Interface Kebijakan Denda):** Mendefinisikan kontrak metode perhitungan denda (`calculateFine`) berdasarkan tanggal jatuh tempo dan tanggal pengembalian buku.
+* **`User` (Interface Pengguna):** Mendefinisikan kontrak identitas dasar (`getId()` dan `getName()`) yang wajib dimiliki oleh seluruh entitas pengguna sistem (`Admin` dan `Member`).
+* **`FinePolicy` (Interface Kebijakan Denda):** Mendefinisikan kontrak metode perhitungan denda (`calculateFine`) berdasarkan tanggal jatuh tempo dan tanggal pengembalian buku.
 * **`DailyFinePolicy` (Implementasi Denda Harian):** Mengimplementasikan `FinePolicy` untuk menghitung total denda secara spesifik berdasarkan jumlah hari keterlambatan dikalikan tarif denda per hari (`finePerDay`).
 
 ## 4. Skenario Pengujian (Test Cases)
