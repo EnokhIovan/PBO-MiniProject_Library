@@ -28,9 +28,11 @@ public class Loan {
     this.book.markBorrowed();
   }
 
+  // Menerima custom date
   void returnBook(FinePolicy finePolicy) {
     returnBook(finePolicy, LocalDate.now());
   }
+  // Tidak menerima custom date
   void returnBook(FinePolicy finePolicy, LocalDate returnDate) {
     if (isReturned) {return;}
 

@@ -65,9 +65,7 @@ public class Library {
   // Tampilan daftar
   public void displayBooks() {
     System.out.println("-=-=- Daftar Buku -=-=-");
-    if (books.isEmpty()) {
-      System.out.println("(belum ada buku)");
-    }
+    if (books.isEmpty()) {System.out.println("(belum ada buku)");}
     for (Book book : books) {
       book.bookDisplay();
       System.out.println();
@@ -77,9 +75,7 @@ public class Library {
 
   public void displayMembers() {
     System.out.println("-=-=- Daftar Member -=-=-");
-    if (members.isEmpty()) {
-      System.out.println("(belum ada member)");
-    }
+    if (members.isEmpty()) {System.out.println("(belum ada member)");}
     for (Member member : members) {
       member.memberDisplay();
       System.out.println();
@@ -89,9 +85,7 @@ public class Library {
 
   public void displayLoans() {
     System.out.println("-=-=- Daftar Peminjaman -=-=-");
-    if (loans.isEmpty()) {
-      System.out.println("(belum ada peminjaman)");
-    }
+    if (loans.isEmpty()) {System.out.println("(belum ada peminjaman)");}
     for (Loan loan : loans) {
       loan.displayLoan();
       System.out.println();

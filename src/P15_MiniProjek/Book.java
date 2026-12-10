@@ -6,7 +6,6 @@ public class Book {
   private String author;
   private boolean isAvailable;
 
-  // package-private: hanya bisa dibuat lewat Admin.addBook()
   Book(int id, String title, String author) {
     this.id = id;
     this.title = title;
