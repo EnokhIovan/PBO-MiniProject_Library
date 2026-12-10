@@ -41,8 +41,8 @@ public class Main {
 //    admin.returnBook(1);
     // Case buku tidak ada
 //    admin.returnBook(9);
-//    library.displayLoans();
-//    library.displayBooks();
+    library.displayLoans();
+    library.displayBooks();
 
     // TEST CASE 5: riwayat peminjaman
 //    admin.addLoan(1, 1);
@@ -59,10 +59,10 @@ public class Main {
 //    admin.returnBook(2);
 
     // Case terlambat 3 hari
-//    admin.addLoan(
-//      1, 2,
-//      today.minusDays(10));
-//    admin.returnBook(1);
+    admin.addLoan(
+      1, 2,
+      today.minusDays(10));
+    admin.returnBook(1);
 
     // Case terlambat 10 hari
 //    admin.addLoan(
@@ -70,7 +70,7 @@ public class Main {
 //      today.minusDays(17));
 //    admin.returnBook(1);
 
-//    library.displayLoans();
+    library.displayLoans();
 
     // TEST CASE 7: tarif denda berbeda pada perpustakaan lain
 //    title("TEST CASE 7: Tarif denda berbeda (Rp2000/hari)");
@@ -118,7 +118,7 @@ public class Main {
 //      new Book(10, "Sejarah Paliwaran", "Elwara"));
 
     // CASE 6: KEAMANAN STATE INTERNAL
-    book.isAvailable = false;
+//    book.isAvailable = false;
   }
 
   public static void main(String[] args) {
@@ -126,8 +126,8 @@ public class Main {
     Admin admin = new Admin(1, "Budi", library);
     LocalDate today = LocalDate.now();
 
-//    testCase(library, admin, today);
-    skenario(library, admin, today);
+    testCase(library, admin, today);
+//    skenario(library, admin, today);
 
   }
 }
